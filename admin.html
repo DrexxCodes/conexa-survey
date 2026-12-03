@@ -44,7 +44,7 @@ tailwind.config = { theme: { extend: {
     <div class="mx-auto max-w-6xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
       <p class="font-display text-2xl font-bold">Conexa <span class="inline-block h-2.5 w-2.5 rounded-full bg-sun align-middle"></span> <span class="ml-1 text-base font-medium text-ink/60">Questionnaire admin</span></p>
       <div class="flex gap-2">
-        <button id="csv" class="rounded-xl border border-ink/25 px-4 py-2 text-sm font-semibold">Export CSV</button>
+        <button id="pdfAll" class="rounded-xl border border-ink/25 px-4 py-2 text-sm font-semibold disabled:opacity-50">Export all as PDF</button>
         <button id="out" class="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white">Sign out</button>
       </div>
     </div>
@@ -63,6 +63,7 @@ tailwind.config = { theme: { extend: {
   </div>
 </section>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script type="module" src="js/admin.js"></script>
 </body>
 </html>
