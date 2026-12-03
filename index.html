@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conexa | Business questionnaire</title>
+<meta name="description" content="A short questionnaire for small and medium-sized business owners about social media, customers and digital tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: "#2A1A10", leaf: "#6B3F22", mist: "#F3EAE2", sun: "#E0A458", paper: "#FCF9F6" },
+  fontFamily: { display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"], sans: ["Figtree", "system-ui", "sans-serif"] }
+}}};
+</script>
+<style>@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+
+<header class="mx-auto max-w-6xl px-5 py-5 flex items-center gap-2">
+  <span class="font-display text-2xl font-bold tracking-tight">Conexa</span>
+  <span class="h-2.5 w-2.5 rounded-full bg-sun" aria-hidden="true"></span>
+</header>
+
+<main>
+<!-- Intro -->
+<section id="intro" class="mx-auto max-w-6xl px-5 pt-6 pb-16 grid lg:grid-cols-12 gap-12 items-center">
+  <div class="lg:col-span-6">
+    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">How does your business show up online?</h1>
+    <p class="mt-5 text-lg text-ink/75 max-w-prose">Twenty-five questions for owners and managers of small and medium-sized businesses about social media, customers and the tools you use. It takes about 8 minutes.</p>
+
+    <div class="mt-8 rounded-2xl bg-mist p-5 max-w-prose">
+      <p class="font-semibold">How we will use your answers</p>
+      <p class="mt-2 text-[15px] leading-relaxed text-ink/80">Conexa and its affiliates (Drexx Technologies, Cyblack, Spasm Analytics, Xenora and Ez Tech) may use your responses to train Conexa's AI, the Conversational Automated Vendor Assistant (Cava), and in conducting this research.</p>
+      <label class="mt-4 flex items-start gap-3 cursor-pointer">
+        <input id="consent" type="checkbox" class="mt-1 h-5 w-5 rounded border-ink/30 text-leaf focus:ring-sun">
+        <span class="text-[15px]">I understand and agree to this use of my responses.</span>
+      </label>
+    </div>
+
+    <button id="start" disabled class="mt-6 rounded-xl bg-leaf px-7 py-3.5 font-semibold text-white transition-opacity disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2">Start the questionnaire</button>
+  </div>
+
+  <div class="lg:col-span-6 relative h-[320px] sm:h-[440px]" aria-hidden="false">
+    <div class="absolute left-0 top-0 h-[82%] w-[72%] overflow-hidden rounded-[2rem] rounded-tr-[0.75rem] bg-leaf/15">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=70" alt="A shop owner taking a card payment from a customer" class="h-full w-full object-cover" loading="eager" onerror="this.remove()">
+    </div>
+    <div class="absolute right-0 bottom-0 h-[58%] w-[52%] overflow-hidden rounded-[0.75rem] rounded-bl-[2rem] border-4 border-paper bg-sun/30">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="Products arranged on shelves in a small store" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+  </div>
+</section>
+
+<!-- Form -->
+<section id="form" class="hidden">
+  <div class="sticky top-0 z-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
+    <div class="mx-auto max-w-3xl px-5 py-3">
+      <div class="flex justify-between gap-3 text-sm"><span id="secLabel" class="font-medium"></span><span id="secCount" class="text-ink/60 shrink-0"></span></div>
+      <div class="mt-2 h-1.5 rounded-full bg-ink/10"><div id="bar" class="h-full rounded-full bg-sun transition-all duration-300" style="width:0"></div></div>
+    </div>
+  </div>
+  <div class="mx-auto max-w-3xl px-5 py-10">
+    <h2 id="secTitle" class="font-display text-3xl sm:text-4xl font-bold tracking-tight"></h2>
+    <p id="secIntro" class="mt-2 text-ink/70 max-w-prose"></p>
+    <div id="qs" class="mt-9 space-y-10"></div>
+    <p id="submitErr" class="hidden mt-8 text-sm font-medium text-red-700">We could not send your answers. Check your connection and select Submit answers again.</p>
+    <div class="mt-12 flex items-center justify-between gap-3">
+      <button id="back" class="rounded-xl border border-ink/25 px-6 py-3 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun">Back</button>
+      <button id="next" class="rounded-xl bg-leaf px-7 py-3 font-semibold text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2">Next section</button>
+    </div>
+  </div>
+</section>
+
+<!-- Done -->
+<section id="done" class="hidden mx-auto max-w-xl px-5 py-24 text-center">
+  <h2 class="font-display text-4xl font-bold">Your answers are in.</h2>
+  <p class="mt-3 text-ink/75">Thank you for helping shape Conexa.</p>
+</section>
+</main>
+
+<footer class="mx-auto max-w-6xl px-5 pb-10 pt-6 text-sm text-ink/60">
+  <p class="max-w-3xl">Research topic: The Influence of Conexa on Social Media Presence and Customer Engagement among Small and Medium-Sized Enterprises: A Critical Interrogation of Digital Business Management Platforms as Instruments for Enhancing Online Visibility and Customer Interaction.</p>
+  <p class="mt-4 font-medium text-ink/80">Powered by Drexx Technologies</p>
+</footer>
+
+<!-- Thank-you sheet -->
+<div id="sheet" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/60 p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="sheetText">
+  <div class="w-full max-w-lg overflow-hidden rounded-t-3xl sm:rounded-3xl bg-paper shadow-2xl max-h-[92vh] overflow-y-auto">
+    <div class="h-32 bg-leaf/20">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="" class="h-full w-full object-cover" onerror="this.remove()">
+    </div>
+    <div class="p-6 sm:p-8">
+      <div id="sheetAsk">
+        <p id="sheetText" class="font-display text-xl sm:text-2xl font-semibold leading-snug">Thank you for being part of the journey, Conexa's soft launch is expected to be on the 15th of January, we would love to offer you 3 months free to use the platform. If that sounds good, drop us your email and we will holler when we are fired up</p>
+        <form id="emailForm" class="mt-6" novalidate>
+          <label for="email" class="block text-sm font-medium">Your email</label>
+          <input id="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@business.com" class="mt-1.5 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sun">
+          <p id="emailErr" class="hidden mt-2 text-sm font-medium text-red-700"></p>
+          <button id="emailBtn" class="mt-4 w-full rounded-xl bg-leaf px-6 py-3.5 font-semibold text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2">Give me my 3 free months</button>
+          <button id="skip" type="button" class="mt-2 w-full rounded-xl px-6 py-3 text-sm font-medium text-ink/70 hover:text-ink">No thanks, I'm done</button>
+        </form>
+      </div>
+      <div id="sheetOk" class="hidden text-center py-4">
+        <p class="font-display text-2xl font-semibold">You're on the list.</p>
+        <p class="mt-2 text-ink/75">We will holler when Conexa is fired up.</p>
+        <button id="closeOk" class="mt-6 rounded-xl bg-leaf px-7 py-3 font-semibold text-white">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conexa admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: "#2A1A10", leaf: "#6B3F22", mist: "#F3EAE2", sun: "#E0A458", paper: "#FCF9F6" },
+  fontFamily: { display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"], sans: ["Figtree", "system-ui", "sans-serif"] }
+}}};
+</script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+
+<div id="loading" class="min-h-screen grid place-items-center text-ink/60">Checking your session…</div>
+
+<!-- Login -->
+<section id="login" class="hidden min-h-screen grid lg:grid-cols-2">
+  <div class="hidden lg:block bg-leaf/20">
+    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1100&q=70" alt="" class="h-full w-full object-cover" onerror="this.remove()">
+  </div>
+  <div class="flex items-center justify-center p-6">
+    <form id="loginForm" class="w-full max-w-sm">
+      <p class="font-display text-2xl font-bold">Conexa <span class="inline-block h-2.5 w-2.5 rounded-full bg-sun align-middle"></span></p>
+      <h1 class="mt-6 font-display text-3xl font-bold">Admin sign in</h1>
+      <label for="em" class="mt-6 block text-sm font-medium">Email</label>
+      <input id="em" type="email" required autocomplete="username" class="mt-1.5 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sun">
+      <label for="pw" class="mt-4 block text-sm font-medium">Password</label>
+      <input id="pw" type="password" required autocomplete="current-password" class="mt-1.5 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-sun">
+      <p id="loginErr" class="hidden mt-3 text-sm font-medium text-red-700" role="alert"></p>
+      <button id="loginBtn" class="mt-6 w-full rounded-xl bg-leaf px-6 py-3.5 font-semibold text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sun focus-visible:ring-offset-2">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<!-- Dashboard -->
+<section id="dash" class="hidden">
+  <header class="border-b border-ink/10 bg-white">
+    <div class="mx-auto max-w-6xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="font-display text-2xl font-bold">Conexa <span class="inline-block h-2.5 w-2.5 rounded-full bg-sun align-middle"></span> <span class="ml-1 text-base font-medium text-ink/60">Questionnaire admin</span></p>
+      <div class="flex gap-2">
+        <button id="csv" class="rounded-xl border border-ink/25 px-4 py-2 text-sm font-semibold">Export CSV</button>
+        <button id="out" class="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <div class="mx-auto max-w-6xl px-5 py-8">
+    <div class="grid grid-cols-2 gap-3 max-w-md">
+      <div class="rounded-2xl bg-mist p-4"><p id="nResp" class="font-display text-3xl font-bold">0</p><p class="text-sm text-ink/70">Responses</p></div>
+      <div class="rounded-2xl bg-sun/30 p-4"><p id="nWait" class="font-display text-3xl font-bold">0</p><p class="text-sm text-ink/70">Waitlist emails</p></div>
+    </div>
+    <div role="tablist" class="mt-8 flex gap-1 border-b border-ink/10 overflow-x-auto">
+      <button data-tab="responses" class="tab px-4 py-2.5 font-semibold whitespace-nowrap">Responses</button>
+      <button data-tab="summary" class="tab px-4 py-2.5 font-semibold whitespace-nowrap">Summary</button>
+      <button data-tab="waitlist" class="tab px-4 py-2.5 font-semibold whitespace-nowrap">Waitlist</button>
+    </div>
+    <div id="view" class="mt-6"></div>
+  </div>
+</section>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
